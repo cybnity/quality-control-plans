@@ -1,0 +1,1 @@
+Copied from @openrig/cli 0.7.26 (78e8058b) on 2026-12-08 (was path: refs into the 0.7.7 install). Refresh from $(npm root -g)/@openrig/cli/daemon/specs/agents after an OpenRig upgrade.

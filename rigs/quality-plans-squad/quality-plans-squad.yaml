@@ -1,0 +1,51 @@
+version: "0.2"
+name: quality-plans-squad
+summary: >
+  Workshop team for cybnity/quality-control-plans (CYBNITY's automated
+  quality-control dimensions and acceptance plans). A Claude lead scopes and
+  runs the work, a Claude builder makes changes and opens pull requests, a Codex
+  reviewer checks independently before any PR. Only Olivier merges.
+culture_file: CULTURE.md
+permission_policy: builtin:auto
+pods:
+  - id: orch
+    label: Lead
+    members:
+      - id: lead
+        agent_ref: local:agents/orchestration/orchestrator
+        runtime: claude-code
+        model: claude-opus-5-5
+        profile: default
+        cwd: ~/github_repo/quality-control-plans
+        startup:
+          files:
+            - path: guidance/lead-first-move.md
+              delivery_hint: send_text
+              required: true
+    edges: []
+  - id: dev
+    label: Workshop
+    members:
+      - id: build
+        agent_ref: local:agents/development/implementer
+        runtime: claude-code
+        model: claude-opus-5-5
+        profile: default
+        cwd: ~/github_repo/quality-control-plans
+      - id: review
+        agent_ref: local:agents/development/qa
+        runtime: codex
+        model: gpt-6-luna
+        profile: default
+        cwd: ~/github_repo/quality-control-plans
+    edges:
+      - kind: delegates_to
+        from: build
+        to: review
+edges:
+  - kind: delegates_to
+    from: orch.lead
+    to: dev.build
+  - kind: delegates_to
+    from: orch.lead
+    to: dev.review

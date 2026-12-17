@@ -26,14 +26,14 @@
 	<!-- Common properties to all the sub-projects -->
 	<properties>
 		<!-- Version of CYBNITY Application tested -->
-		<cybnity.software.revision>feature-237-SNAPSHOT</cybnity.software.revision>
+		<cybnity.software.revision>staging-latest-SNAPSHOT</cybnity.software.revision>
 
 		<!-- Docker platform supported for build of Docker images (e.g linux/amd64 on x86 CPU; or linux/arm64 on Mac M4 CPU) -->
 		<docker.platforms>linux/amd64,linux/arm64,linux/arm64v8</docker.platforms>
 
 		<!-- Test Plan project customization specific properties -->
 		<testPlan-jar.mainClass>org.testng.TestNG</testPlan-jar.mainClass>
-		<cybnity.ac.revision>feature-237-SNAPSHOT</cybnity.ac.revision>
+		<cybnity.ac.revision>staging-latest-SNAPSHOT</cybnity.ac.revision>
 	</properties>
 
 	<dependencyManagement>

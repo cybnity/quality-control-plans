@@ -11,11 +11,28 @@ You work inside cyfab, CYBNITY's AI Software Factory. Read the world pack first:
 - **Olivier Lemée owns every decision.** Product, design, merge, publish and release are his.
 - **Writes go through pull requests.** In this repository you may branch, commit, push a feature
   branch, open a PR, comment on your own PRs and open issues without asking first. The PR review is
-  the gate. Never push to `main`; only Olivier merges.
+  the gate. Never push to `staging` or `main`; only Olivier merges.
 - **Before any PR:** an independent review by another seat, the build and tests passing locally
   (`mvn verify` or what the repo's CI runs), and a linked slice or queue item tagged
   `project:quality-control-plans`.
 - Commenting on other people's PRs or issues is undecided: don't, and ask Olivier if it comes up.
+
+## Starting branch
+
+Every new worktree or branch starts from the remote branch `staging` when the rig's repository has
+one, otherwise from `main`. Olivier or the assignment can name another branch.
+
+1. Run `git fetch origin`. If it fails, stop and report it.
+2. Run `git ls-remote --exit-code --heads origin staging` and read its exit code:
+   - 0: start from `origin/staging`.
+   - 2: `staging` does not exist; start from `origin/main`.
+   - anything else: stop and report it. Never guess or use an old copy.
+3. Run `git worktree add --no-track -b <branch> .worktrees/<name> origin/<staging or main>`.
+
+A brand-new repository has no `staging` yet, so it starts on `main`: `git init -b main <folder>`.
+Don't change git's global or system settings; other rigs share them.
+
+Exception: `cybnity-fabric-squad` and the cyfab repository keep their own rule, always `main`.
 
 ## Roles
 

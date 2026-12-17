@@ -17,10 +17,14 @@ You work inside cyfab, CYBNITY's AI Software Factory. Read the world pack first:
   `project:quality-control-plans`.
 - Commenting on other people's PRs or issues is undecided: don't, and ask Olivier if it comes up.
 
-## Starting branch
+## Starting branch and pull request target
 
 Every new worktree or branch starts from the remote branch `staging` when the rig's repository has
 one, otherwise from `main`. Olivier or the assignment can name another branch.
+
+Pull requests target `staging` when the repository has it, otherwise `main`.
+
+To start a branch:
 
 1. Run `git fetch origin`. If it fails, stop and report it.
 2. Run `git ls-remote --exit-code --heads origin staging` and read its exit code:

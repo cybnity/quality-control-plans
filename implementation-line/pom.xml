@@ -26,13 +26,14 @@
 	<!-- Common properties to all the sub-projects -->
 	<properties>
 		<!-- Version of CYBNITY Application tested -->
-		<cybnity.software.revision>feature-237-SNAPSHOT</cybnity.software.revision>
+		<cybnity.software.revision>staging-latest-SNAPSHOT</cybnity.software.revision>
 
 		<!-- Docker platform supported for build of Docker images (e.g linux/amd64 on x86 CPU; or linux/arm64 on Mac M4 CPU) -->
 		<docker.platforms>linux/amd64,linux/arm64,linux/arm64v8</docker.platforms>
 
 		<!-- Test Plan project customization specific properties -->
 		<testPlan-jar.mainClass>org.testng.TestNG</testPlan-jar.mainClass>
+		<cybnity.ac.revision>staging-latest-SNAPSHOT</cybnity.ac.revision>
 	</properties>
 
 	<dependencyManagement>
@@ -84,11 +85,6 @@
 				<version>${cybnity.software.revision}</version>
 			</dependency>
 			<dependency>
-				<groupId>org.cybnity.application.access-control.adapters</groupId>
-				<artifactId>keycloak-admin-impl</artifactId>
-				<version>${cybnity.software.revision}</version>
-			</dependency>
-			<dependency>
 				<groupId>org.cybnity.features.technical.persistence</groupId>
 				<artifactId>redis-store</artifactId>
 				<version>${cybnity.software.revision}</version>
@@ -97,6 +93,11 @@
 				<groupId>org.cybnity.features.technical.persistence</groupId>
 				<artifactId>janusgraph-repository</artifactId>
 				<version>${cybnity.software.revision}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.cybnity.application.access-control.adapters</groupId>
+				<artifactId>keycloak-admin-impl</artifactId>
+				<version>${cybnity.ac.revision}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -229,9 +230,70 @@
 				<testplan.env.keycloak.realm.master.password>admin</testplan.env.keycloak.realm.master.password>
 				<testplan.env.keycloak.realm.master.clientid>admin-cli</testplan.env.keycloak.realm.master.clientid>
 				<testplan.env.keycloak.realm.master.grant.type>password</testplan.env.keycloak.realm.master.grant.type>
-				<testplan.env.keycloak.realm.default.frontend.url>https://dev-deploy.cybnity.tech/auth/</testplan.env.keycloak.realm.default.frontend.url>
-				<testplan.env.keycloak.realm.default.security.header.xframe.options>SAMEORIGIN</testplan.env.keycloak.realm.default.security.header.xframe.options>
-				<testplan.env.keycloak.realm.default.security.header.content.security.policy>"frame-src 'self'; frame-ancestors 'self'; object-src 'none';"</testplan.env.keycloak.realm.default.security.header.content.security.policy>
+				<testplan.env.keycloak.adapter.config.file.path>target/test-classes/ac-adapter-keycloak-config.properties</testplan.env.keycloak.adapter.config.file.path>
+				<testplan.keycloak.adapter.config.default.realm.isenabled>true</testplan.keycloak.adapter.config.default.realm.isenabled>
+				<testplan.keycloak.adapter.config.default.realm.sslmode>external</testplan.keycloak.adapter.config.default.realm.sslmode>
+				<testplan.keycloak.adapter.config.default.realm.isbruteforceprotected>true</testplan.keycloak.adapter.config.default.realm.isbruteforceprotected>
+				<testplan.keycloak.adapter.config.default.realm.isadmineventsenabled>true</testplan.keycloak.adapter.config.default.realm.isadmineventsenabled>
+				<testplan.keycloak.adapter.config.default.realm.isadmineventdetailsenabled>true</testplan.keycloak.adapter.config.default.realm.isadmineventdetailsenabled>
+				<testplan.keycloak.adapter.config.default.realm.iseventsenabled>true</testplan.keycloak.adapter.config.default.realm.iseventsenabled>
+				<testplan.keycloak.adapter.config.default.realm.isorganizationenabled>true</testplan.keycloak.adapter.config.default.realm.isorganizationenabled>
+				<testplan.keycloak.adapter.config.default.realm.isadminpermissionsmgtenabled>true</testplan.keycloak.adapter.config.default.realm.isadminpermissionsmgtenabled>
+				<testplan.keycloak.adapter.config.default.realm.frontend.url></testplan.keycloak.adapter.config.default.realm.frontend.url>
+				<testplan.keycloak.adapter.config.default.realm.security.header.xframe.options>SAMEORIGIN</testplan.keycloak.adapter.config.default.realm.security.header.xframe.options>
+				<testplan.keycloak.adapter.config.default.realm.security.header.content.security.policy>frame-src \'self\'\; frame-ancestors \'self\'\; object-src \'none\'\;</testplan.keycloak.adapter.config.default.realm.security.header.content.security.policy>
+				<testplan.keycloak.adapter.config.default.realm.client.1.clientid>web-reactive-frontend-system</testplan.keycloak.adapter.config.default.realm.client.1.clientid>
+				<testplan.keycloak.adapter.config.default.realm.client.1.name>Web Reactive Frontend Client</testplan.keycloak.adapter.config.default.realm.client.1.name>
+				<testplan.keycloak.adapter.config.default.realm.client.1.description>OpenID client supporting the user interface frontend systems</testplan.keycloak.adapter.config.default.realm.client.1.description>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isalwaysdisplayinconsole>false</testplan.keycloak.adapter.config.default.realm.client.1.isalwaysdisplayinconsole>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isauthorizationservicesenabled>false</testplan.keycloak.adapter.config.default.realm.client.1.isauthorizationservicesenabled>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isclientauthenticationenabled>false</testplan.keycloak.adapter.config.default.realm.client.1.isclientauthenticationenabled>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isstandardauthenticationflow>true</testplan.keycloak.adapter.config.default.realm.client.1.isstandardauthenticationflow>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isdirectaccessgrantsenabled>true</testplan.keycloak.adapter.config.default.realm.client.1.isdirectaccessgrantsenabled>
+				<testplan.keycloak.adapter.config.default.realm.client.1.rooturl>\$\{authBaseUrl\}</testplan.keycloak.adapter.config.default.realm.client.1.rooturl>
+				<testplan.keycloak.adapter.config.default.realm.client.1.baseurl>http://dev-deploy.cybnity.tech:3000/</testplan.keycloak.adapter.config.default.realm.client.1.baseurl>
+				<testplan.keycloak.adapter.config.default.realm.client.1.adminurl>\$\{authBaseUrl\}</testplan.keycloak.adapter.config.default.realm.client.1.adminurl>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isfrontchannellogoutenabled>true</testplan.keycloak.adapter.config.default.realm.client.1.isfrontchannellogoutenabled>
+				<testplan.keycloak.adapter.config.default.realm.client.1.isfrontchannellogoutsessionrequired>true</testplan.keycloak.adapter.config.default.realm.client.1.isfrontchannellogoutsessionrequired>
+				<testplan.keycloak.adapter.config.default.realm.client.1.redirecturis.1>http://dev-deploy.cybnity.tech/*</testplan.keycloak.adapter.config.default.realm.client.1.redirecturis.1>
+				<testplan.keycloak.adapter.config.default.realm.client.1.redirecturis.2>/*</testplan.keycloak.adapter.config.default.realm.client.1.redirecturis.2>
+				<testplan.keycloak.adapter.config.default.realm.client.1.redirecturis.3>http://dev-deploy.cybnity.tech:3000/*</testplan.keycloak.adapter.config.default.realm.client.1.redirecturis.3>
+				<testplan.keycloak.adapter.config.default.realm.client.1.postlogoutredirecturis.1>+</testplan.keycloak.adapter.config.default.realm.client.1.postlogoutredirecturis.1>
+				<testplan.keycloak.adapter.config.default.realm.client.1.postlogoutredirecturis.2>http://dev-deploy.cybnity.tech:3000/*</testplan.keycloak.adapter.config.default.realm.client.1.postlogoutredirecturis.2>
+				<testplan.keycloak.adapter.config.default.realm.client.1.weborigins.1>+</testplan.keycloak.adapter.config.default.realm.client.1.weborigins.1>
+				<testplan.keycloak.adapter.config.default.realm.client.1.weborigins.2>http://dev-deploy.cybnity.tech:3000/*</testplan.keycloak.adapter.config.default.realm.client.1.weborigins.2>
+				<testplan.keycloak.adapter.config.default.realm.role.permissioncode.usetenant>Function based authorization for access and use of resources under realm ownership</testplan.keycloak.adapter.config.default.realm.role.permissioncode.usetenant>
+				<testplan.keycloak.adapter.config.default.realm.role.permissioncode.accessapplications>Function based authorization for access to CYBNITY applications exposed endpoints (e.g; frontend user interface, or backend API)</testplan.keycloak.adapter.config.default.realm.role.permissioncode.accessapplications>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.name>ui-layer-systems-roles</testplan.keycloak.adapter.config.default.realm.clientscope.1.name>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.description>OpenID Connect build-in scope about the common roles of clients used by systems of UI layer</testplan.keycloak.adapter.config.default.realm.clientscope.1.description>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.displayOnConsentScreen>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.displayOnConsentScreen>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.consentScreenText>You authorize all UI layer systems (e.g; website, api endpoints) to access CYBNITY application</testplan.keycloak.adapter.config.default.realm.clientscope.1.consentScreenText>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.includedInTokenScope>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.includedInTokenScope>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.displayOrder>1</testplan.keycloak.adapter.config.default.realm.clientscope.1.displayOrder>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.name>ui-clients-role</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.name>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.clientId>web-reactive-frontend-system</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.clientId>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isMultivalued>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isMultivalued>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.tokenClaimName>client.role</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.tokenClaimName>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.claimJSONType>String</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.claimJSONType>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToIDToken>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToIDToken>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToAccessToken>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToAccessToken>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToUserInfo>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToUserInfo>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToLightweightAccessToken>false</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToLightweightAccessToken>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToTokenIntrospection>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.isAddedToTokenIntrospection>
+				<!-- https://www.keycloak.org/admin-api/protocol-mappers#oidc-usermodel-client-role-mapper -->
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.mapperTypeReferenceName>oidc-usermodel-client-role-mapper</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.1.mapperTypeReferenceName>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.name>ui-realm-role</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.name>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.clientId>web-reactive-frontend-system</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.clientId>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isMultivalued>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isMultivalued>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.tokenClaimName>realm.role</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.tokenClaimName>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.claimJSONType>String</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.claimJSONType>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToIDToken>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToIDToken>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToAccessToken>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToAccessToken>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToUserInfo>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToUserInfo>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToLightweightAccessToken>false</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToLightweightAccessToken>
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToTokenIntrospection>true</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.isAddedToTokenIntrospection>
+				<!-- https://www.keycloak.org/admin-api/protocol-mappers#oidc-usermodel-realm-role-mapper -->
+				<testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.mapperTypeReferenceName>oidc-usermodel-realm-role-mapper</testplan.keycloak.adapter.config.default.realm.clientscope.1.mapper.2.mapperTypeReferenceName>
 			</properties>
 		</profile>
 

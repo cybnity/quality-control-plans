@@ -43,7 +43,7 @@
 
 	<properties>
 		<!-- CYBNITY TEST PLANS project default revision -->
-		<revision>1.0.0</revision>
+		<revision>staging-latest-SNAPSHOT</revision>
 	</properties>
 
 	<!-- Project lines -->

@@ -27,7 +27,7 @@ Pull requests target `staging` when the repository has it, otherwise `main`.
 To start a branch:
 
 1. Run `git fetch origin`. If it fails, stop and report it.
-2. Run `git ls-remote --exit-code --heads origin staging` and read its exit code:
+2. Run `git ls-remote --exit-code --heads origin refs/heads/staging` and read its exit code:
    - 0: start from `origin/staging`.
    - 2: `staging` does not exist; start from `origin/main`.
    - anything else: stop and report it. Never guess or use an old copy.
